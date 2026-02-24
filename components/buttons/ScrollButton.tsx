@@ -9,14 +9,22 @@ function ScrollButton() {
   const scrollImage = '/img/loaders/scroll.svg';
 
   useEffect(() => {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 150) {
-        setBackToTopButton(true);
-      } else {
-        setBackToTopButton(false);
-      }
-    });
-  }, []);
+  if (typeof window === 'undefined') return;
+
+  const handleScroll = () => {
+    if (window.scrollY > 150) {
+      setBackToTopButton(true);
+    } else {
+      setBackToTopButton(false);
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll);
+  
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+  };
+}, []);
 
   const scrollUp = () => {
     window.scrollTo({
